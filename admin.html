@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Console — SYSTEM CORE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── อ้างอิงตัวแปรสีจาก style.css ของคุณ ─── */
+    :root {
+      --bg:         #0f1117;
+      --bg-2:       #161923;
+      --bg-3:       #1d2232;
+      --bg-4:       #232840;
+      --border:     rgba(0, 191, 255, 0.12);
+      --border-2:   rgba(122, 92, 255, 0.15);
+
+      --blue:       #00bfff;
+      --blue-dim:   rgba(0, 191, 255, 0.08);
+      --blue-glow:  0 0 16px rgba(0, 191, 255, 0.4), 0 0 40px rgba(0, 191, 255, 0.15);
+      --blue-glow-sm: 0 0 10px rgba(0, 191, 255, 0.35);
+
+      --purple:     #7a5cff;
+      --purple-dim: rgba(122, 92, 255, 0.08);
+      --purple-glow: 0 0 16px rgba(122, 92, 255, 0.4);
+
+      --red:        #ff3366;
+      --green:      #00ff88;
+      --orange:     #ffaa00;
+    }
+
+    /* ─── SCROLLBAR สไตล์ SCI-FI ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue); box-shadow: var(--blue-glow); }
+
+    body {
+      background: var(--bg);
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      background-image: 
+        linear-gradient(rgba(0, 191, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 191, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .admin-container {
+      width: 100%;
+      max-width: 1400px;
+      display: grid;
+      grid-template-columns: 350px 1fr 400px;
+      gap: 30px;
+    }
+
+    /* ─── PANEL (การ์ด) ─── */
+    .card-panel {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      position: relative;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+    /* มุมขอบเรืองแสงสไตล์ Game UI */
+    .card-panel::before {
+      content: ''; position: absolute; top: -1px; left: -1px;
+      width: 20px; height: 20px;
+      border-top: 2px solid var(--blue); border-left: 2px solid var(--blue);
+      box-shadow: -2px -2px 10px rgba(0,191,255,0.5);
+    }
+    .card-panel::after {
+      content: ''; position: absolute; bottom: -1px; right: -1px;
+      width: 20px; height: 20px;
+      border-bottom: 2px solid var(--blue); border-right: 2px solid var(--blue);
+      box-shadow: 2px 2px 10px rgba(0,191,255,0.5);
+    }
+
+    h2 { 
+      color: var(--blue); font-family: 'Orbitron', sans-serif; font-size: 1.1rem; 
+      text-transform: uppercase; letter-spacing: 2px;
+      margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 25px;
+      display: flex; justify-content: space-between; align-items: center;
+      text-shadow: var(--blue-glow-sm);
+    }
+
+    /* ─── รายการโปรเจกต์ (LIST) ─── */
+    .project-list { display: flex; flex-direction: column; gap: 12px; max-height: 65vh; overflow-y: auto; padding-right: 5px; }
+    .project-item {
+      background: var(--bg-3); border: 1px solid var(--border); padding: 15px;
+      cursor: pointer; transition: all 0.3s ease; position: relative;
+      border-left: 3px solid transparent;
+    }
+    .project-item:hover { background: var(--blue-dim); border-left-color: var(--blue); transform: translateX(5px); }
+    .project-item.active { 
+      background: var(--purple-dim); border-color: var(--purple); border-left-color: var(--purple);
+      box-shadow: inset 0 0 15px rgba(122,92,255,0.2);
+    }
+    .item-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; color: #fff; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+    .status-badge {
+      font-size: 0.65rem; padding: 3px 8px; text-transform: uppercase; font-family: 'Share Tech Mono';
+      border: 1px solid currentColor; font-weight: bold; background: rgba(0,0,0,0.4);
+    }
+
+    /* ─── ฟอร์ม (INPUTS) ─── */
+    .form-group { margin-bottom: 20px; }
+    label { 
+      display: block; font-size: 0.75rem; color: #888; margin-bottom: 8px; 
+      text-transform: uppercase; font-family: 'Orbitron'; letter-spacing: 1px; 
+    }
+    input, textarea, select {
+      width: 100%; background: var(--bg-3); border: 1px solid var(--border); padding: 12px 15px;
+      color: white; font-family: 'Share Tech Mono', monospace; font-size: 0.9rem;
+      box-sizing: border-box; transition: all 0.3s;
+    }
+    input:focus, textarea:focus, select:focus { 
+      border-color: var(--blue); outline: none; box-shadow: var(--blue-glow-sm); background: var(--bg-4);
+    }
+
+    /* ─── ปุ่ม (BUTTONS เหมือนหน้าเว็บหลัก) ─── */
+    .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+    button {
+      padding: 12px 20px; border: none; cursor: pointer; font-family: 'Orbitron', sans-serif;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease;
+      font-size: 0.8rem; position: relative; overflow: hidden;
+    }
+    .btn-save { 
+      background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); 
+      text-shadow: 0 0 8px var(--blue); box-shadow: inset 0 0 10px rgba(0,191,255,0.1);
+      grid-column: 1 / -1; 
+    }
+    .btn-save:hover { background: var(--blue); color: #000; text-shadow: none; box-shadow: var(--blue-glow); transform: translateY(-2px); }
+    
+    .btn-outline { background: transparent; border: 1px solid #555; color: #aaa; }
+    .btn-outline:hover { border-color: #fff; color: #fff; }
+    
+    .btn-danger { background: rgba(255,51,102,0.1); border: 1px solid var(--red); color: var(--red); text-shadow: 0 0 8px var(--red); }
+    .btn-danger:hover { background: var(--red); color: #fff; text-shadow: none; box-shadow: 0 0 15px var(--red); }
+
+    /* ─── LIVE PREVIEW (การ์ดจำลองแบบเป๊ะๆ) ─── */
+    .mockup-container {
+      background: var(--bg); border: 1px solid var(--border-2); padding: 30px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .mockup-container::before {
+      content: '// PREVIEW RENDER'; position: absolute; top: 10px; left: 10px;
+      font-family: 'Share Tech Mono'; font-size: 0.6rem; color: #555;
+    }
+    .portfolio-card-mock {
+      width: 100%; max-width: 320px; background: var(--bg-2); border: 1px solid var(--border);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .portfolio-card-mock:hover { border-color: var(--blue); transform: translateY(-5px); box-shadow: var(--blue-glow-sm); }
+    .mock-media { width: 100%; height: 180px; background: var(--bg-3); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .mock-img { width: 100%; height: 100%; object-fit: cover; }
+    .mock-info { padding: 20px; }
+    .mock-cat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .mock-cat { color: var(--blue); font-size: 0.7rem; font-family: 'Share Tech Mono'; font-weight: bold; letter-spacing: 1px; }
+    .mock-title { margin: 0 0 10px 0; font-size: 1.2rem; color: #fff; font-family: 'Orbitron'; font-weight: 600; text-transform: uppercase; }
+    .mock-desc { font-size: 0.95rem; color: #888; line-height: 1.5; margin: 0; }
+
+    /* ─── สถานะสีต่างๆ ─── */
+    .status-doing { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 8px rgba(255,170,0,0.3); }
+    .status-pending { border-color: var(--red); color: var(--red); box-shadow: 0 0 8px rgba(255,51,102,0.3); }
+    .status-completed { border-color: var(--green); color: var(--green); box-shadow: 0 0 8px rgba(0,255,136,0.3); }
+
+    /* ─── LOG SYSTEM ─── */
+    #statusLog {
+      margin-top: 20px; font-family: 'Share Tech Mono'; font-size: 0.8rem;
+      padding: 12px; border-left: 3px solid transparent; display: none; background: var(--bg-3);
+    }
+    .working { display: block; border-color: var(--blue); color: var(--blue); }
+    .success { display: block; border-color: var(--green); color: var(--green); }
+    .error { display: block; border-color: var(--red); color: var(--red); }
+
+    @media (max-width: 1100px) {
+      .admin-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-container">
+    <div class="card-panel">
+      <h2><i class="fa-solid fa-server"></i> DATA CORE <span id="projectCount" style="color:#555; font-size:0.8rem;">[ 0 ]</span></h2>
+      <div class="form-group">
+        <label>GITHUB TOKEN</label>
+        <input type="password" id="ghToken" placeholder="[ ENCRYPTED KEY ]">
+      </div>
+      <button class="btn-save" style="margin-bottom: 25px; padding: 10px;" onclick="fetchData()">
+        <i class="fa-solid fa-sync fa-spin-hover"></i> SYNC REPOSITORY
+      </button>
+      <div id="projectList" class="project-list">
+        <p style="text-align: center; color: #555; font-family: 'Share Tech Mono';">SYSTEM STANDBY...</p>
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <h2 id="formTitle"><i class="fa-solid fa-pen-nib"></i> PROJECT ARCHITECT</h2>
+      <input type="hidden" id="editId">
+      
+      <div class="form-group">
+        <label>Project Title</label>
+        <input type="text" id="pTitle" placeholder="e.g. Advanced Inventory System" oninput="syncPreview()">
+      </div>
+
+      <div class="form-group">
+        <label>Tags / Category</label>
+        <input type="text" id="pCat" placeholder="e.g. ROBLOX / LUAU" oninput="syncPreview()">
+      </div>
+
+      <div class="form-group">
+        <label>Current Status</label>
+        <select id="pStatus" onchange="syncPreview()">
+          <option value="doing">กำลังทำ (IN PROGRESS)</option>
+          <option value="pending">รอชำระเงิน (PENDING)</option>
+          <option value="completed">เสร็จสิ้น (COMPLETED)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="pDesc" rows="4" placeholder="Brief explanation of the system..." oninput="syncPreview()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Fallback Icon (FontAwesome)</label>
+        <input type="text" id="pIcon" value="fa-gamepad" oninput="syncPreview()">
+      </div>
+
+      <div class="form-group">
+        <label>Media Upload (Image)</label>
+        <input type="file" id="pFile" accept="image/*" onchange="handleFile(event)">
+      </div>
+
+      <div id="statusLog"></div>
+
+      <div class="btn-group">
+        <button class="btn-save" id="saveBtn" onclick="pushToGitHub()">
+          <i class="fa-solid fa-cloud-arrow-up"></i> DEPLOY TO LIVE
+        </button>
+        <button class="btn-outline" onclick="resetForm()">DISCARD</button>
+        <button class="btn-danger" id="delBtn" style="display: none;" onclick="deleteProject()">TERMINATE</button>
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <h2><i class="fa-solid fa-eye"></i> VISUALIZATION</h2>
+      <div class="mockup-container">
+        <div class="portfolio-card-mock">
+          <div class="mock-media">
+            <img id="mockImg" class="mock-img" style="display:none;">
+            <i id="mockIcon" class="fa-solid fa-gamepad" style="font-size: 4rem; color: var(--purple); text-shadow: var(--purple-glow);"></i>
+          </div>
+          <div class="mock-info">
+            <div class="mock-cat-row">
+              <span class="mock-cat" id="prevCat">CATEGORY</span>
+              <span id="prevStatus" class="status-badge status-doing">DOING</span>
+            </div>
+            <h3 class="mock-title" id="prevTitle">PROJECT NAME</h3>
+            <p class="mock-desc" id="prevDesc">Description text will be rendered here...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ════════════════════════════════════════
+    // SYSTEM CONFIGURATION
+    // ════════════════════════════════════════
+    const CONFIG = { user: 'YOUR_USERNAME', repo: 'YOUR_REPO_NAME' };
+
+    let allProjects = [];
+    let currentSHA = null;
+    let selectedBase64 = null;
+    let selectedFileName = null;
+
+    // ─── LOGGING ───
+    const showLog = (msg, type) => {
+      const log = document.getElementById('statusLog');
+      log.innerText = `[SYS] ${msg}`;
+      log.className = type;
+    };
+
+    // ─── PREVIEW RENDER ───
+    function syncPreview() {
+      document.getElementById('prevTitle').innerText = document.getElementById('pTitle').value || 'PROJECT NAME';
+      document.getElementById('prevCat').innerText = document.getElementById('pCat').value || 'CATEGORY';
+      document.getElementById('prevDesc').innerText = document.getElementById('pDesc').value || 'Description...';
+      document.getElementById('mockIcon').className = `fa-solid ${document.getElementById('pIcon').value}`;
+      
+      const status = document.getElementById('pStatus').value;
+      const statusEl = document.getElementById('prevStatus');
+      statusEl.innerText = status.toUpperCase();
+      statusEl.className = `status-badge status-${status}`;
+    }
+
+    // ─── FILE HANDLING ───
+    function handleFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      selectedFileName = `assets/images/${Date.now()}_${file.name.replace(/\s/g, '_')}`;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = document.getElementById('mockImg');
+        img.src = event.target.result;
+        img.style.display = 'block';
+        document.getElementById('mockIcon').style.display = 'none';
+        selectedBase64 = event.target.result.split(',')[1];
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ─── GITHUB API: FETCH ───
+    async function fetchData() {
+      const token = document.getElementById('ghToken').value;
+      if (!token) return alert("ACCESS DENIED: Token Required");
+      try {
+        showLog("Establishing connection...", "working");
+        const res = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/projects.json`, {
+          headers: { 'Authorization': `token ${token}` }
+        });
+        if(!res.ok) throw new Error("Connection failed. Check Repo Name/Token.");
+        const data = await res.json();
+        currentSHA = data.sha;
+        allProjects = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+        renderList();
+        showLog("Data Sync Complete.", "success");
+      } catch (e) { showLog("ERR: " + e.message, "error"); }
+    }
+
+    // ─── UI: RENDER LIST ───
+    function renderList() {
+      const list = document.getElementById('projectList');
+      document.getElementById('projectCount').innerText = `[ ${allProjects.length} ]`;
+      list.innerHTML = allProjects.map(p => `
+        <div class="project-item" onclick="loadToForm('${p.id}')" id="item-${p.id}">
+          <div class="item-title">${p.title}</div>
+          <span class="status-badge status-${p.status || 'doing'}">${p.status || 'doing'}</span>
+        </div>
+      `).join('');
+    }
+
+    // ─── UI: LOAD TO FORM ───
+    function loadToForm(id) {
+      const p = allProjects.find(i => i.id === id);
+      document.querySelectorAll('.project-item').forEach(el => el.classList.remove('active'));
+      document.getElementById(`item-${id}`).classList.add('active');
+      
+      document.getElementById('editId').value = p.id;
+      document.getElementById('pTitle').value = p.title;
+      document.getElementById('pCat').value = p.category;
+      document.getElementById('pStatus').value = p.status || 'doing';
+      document.getElementById('pDesc').value = p.excerpt;
+      document.getElementById('pIcon').value = p.icon;
+      
+      if(p.image) {
+        document.getElementById('mockImg').src = p.image;
+        document.getElementById('mockImg').style.display = 'block';
+        document.getElementById('mockIcon').style.display = 'none';
+      } else {
+        document.getElementById('mockImg').style.display = 'none';
+        document.getElementById('mockIcon').style.display = 'block';
+      }
+      
+      document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-pen-nib"></i> EDIT: ' + p.title;
+      document.getElementById('delBtn').style.display = "block";
+      syncPreview();
+    }
+
+    // ─── GITHUB API: PUSH ───
+    async function pushToGitHub() {
+      const token = document.getElementById('ghToken').value;
+      const saveBtn = document.getElementById('saveBtn');
+      if(!token) return alert("ACCESS DENIED: Token Required");
+
+      try {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> DEPLOYING...';
+        showLog("Deploying changes to main branch...", "working");
+
+        let imgUrl = document.getElementById('mockImg').src;
+        if (selectedBase64) {
+          showLog("Uploading asset...", "working");
+          await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/${selectedFileName}`, {
+            method: 'PUT',
+            headers: { 'Authorization': `token ${token}` },
+            body: JSON.stringify({ message: "upload media asset", content: selectedBase64 })
+          });
+          imgUrl = selectedFileName;
+        }
+
+        const id = document.getElementById('editId').value || "proj_" + Date.now();
+        const projectData = {
+          id, title: document.getElementById('pTitle').value, category: document.getElementById('pCat').value,
+          status: document.getElementById('pStatus').value, icon: document.getElementById('pIcon').value,
+          excerpt: document.getElementById('pDesc').value, image: imgUrl
+        };
+
+        const existingIdx = allProjects.findIndex(p => p.id === id);
+        if (existingIdx > -1) allProjects[existingIdx] = projectData;
+        else allProjects.push(projectData);
+
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(allProjects, null, 2))));
+        const res = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/projects.json`, {
+          method: 'PUT',
+          headers: { 'Authorization': `token ${token}` },
+          body: JSON.stringify({ message: "Update system projects", content, sha: currentSHA })
+        });
+        const resData = await res.json();
+        currentSHA = resData.content.sha;
+        
+        showLog("Deployment Successful. Changes are live.", "success");
+        renderList();
+        resetForm();
+      } catch (e) { showLog("Push failed: " + e.message, "error"); }
+      finally { 
+        saveBtn.disabled = false; 
+        saveBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> DEPLOY TO LIVE';
+      }
+    }
+
+    // ─── GITHUB API: DELETE ───
+    async function deleteProject() {
+      if(!confirm("WARNING: Confirm permanent termination of this project?")) return;
+      const id = document.getElementById('editId').value;
+      allProjects = allProjects.filter(p => p.id !== id);
+      await pushToGitHub();
+    }
+
+    // ─── UI: RESET ───
+    function resetForm() {
+      document.getElementById('editId').value = "";
+      document.getElementById('pTitle').value = "";
+      document.getElementById('pDesc').value = "";
+      document.getElementById('pFile').value = "";
+      document.getElementById('mockImg').style.display = "none";
+      document.getElementById('mockIcon').style.display = "block";
+      document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-plus"></i> PROJECT ARCHITECT';
+      document.getElementById('delBtn').style.display = "none";
+      selectedBase64 = null;
+      document.querySelectorAll('.project-item').forEach(el => el.classList.remove('active'));
+      syncPreview();
+    }
+  </script>
+</body>
+</html>

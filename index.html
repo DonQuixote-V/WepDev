@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPortfolio — Game UI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+
+      <!-- Logo / Avatar -->
+      <div class="sidebar-logo">
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar-core">
+            <span class="avatar-initials">DEV</span>
+          </div>
+          <div class="avatar-status"></div>
+        </div>
+        <div class="sidebar-name">
+          <span class="name-text">Alex.Dev</span>
+          <span class="name-tag">// game & web engineer</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="sidebar-divider">
+        <span class="divider-label">NAVIGATION</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav">
+        <a href="#home"     class="nav-item active" data-section="home">
+          <span class="nav-icon"><i class="fa-solid fa-house-chimney"></i></span>
+          <span class="nav-label">Home</span>
+          <span class="nav-ping"></span>
+        </a>
+        <a href="#projects" class="nav-item" data-section="projects">
+          <span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="nav-label">Projects</span>
+        </a>
+        <a href="#skills"   class="nav-item" data-section="skills">
+          <span class="nav-icon"><i class="fa-solid fa-microchip"></i></span>
+          <span class="nav-label">Skills</span>
+        </a>
+        <a href="#contact"  class="nav-item" data-section="contact">
+          <span class="nav-icon"><i class="fa-solid fa-satellite-dish"></i></span>
+          <span class="nav-label">Contact</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="system-info">
+          <div class="sys-line"><span class="sys-key">STATUS</span><span class="sys-val green">● ONLINE</span></div>
+          <div class="sys-line"><span class="sys-key">BUILD</span><span class="sys-val">v2.4.1</span></div>
+          <div class="sys-line"><span class="sys-key">MODE</span><span class="sys-val">CREATIVE</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+    <i class="fa-solid fa-bars-staggered"></i>
+  </button>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <!-- ─── HOME SECTION ─── -->
+    <section class="section active" id="home">
+      <div class="section-inner">
+
+        <div class="home-grid">
+          <!-- Left: Text Content -->
+          <div class="home-text reveal">
+            <div class="home-badge">
+              <span class="badge-dot"></span>
+              <span>Available for work</span>
+            </div>
+            <h1 class="home-heading">
+              <span class="line-prefix">$_</span>
+              <span class="typing-text" id="typingText"></span>
+              <span class="cursor-blink">|</span>
+            </h1>
+            <p class="home-desc">
+              I design and build <strong>games</strong>, <strong>interactive systems</strong>, and 
+              <strong>web experiences</strong> — from Roblox worlds to full-stack dashboards. 
+              Obsessed with performance, polish, and clean architecture.
+            </p>
+            <div class="home-actions">
+              <button class="btn btn-primary" onclick="switchSection('projects')">
+                <i class="fa-solid fa-rocket"></i> View Projects
+              </button>
+              <button class="btn btn-ghost" onclick="switchSection('contact')">
+                <i class="fa-solid fa-paper-plane"></i> Get in Touch
+              </button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="home-stats">
+              <div class="stat-item">
+                <span class="stat-num" data-target="24">0</span>
+                <span class="stat-label">Projects</span>
+              </div>
+              <div class="stat-sep"></div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="3">0</span>
+                <span class="stat-label">Years Exp</span>
+              </div>
+              <div class="stat-sep"></div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="12">0</span>
+                <span class="stat-label">Clients</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Avatar -->
+          <div class="home-avatar reveal reveal-delay-1">
+            <div class="avatar-scene">
+              <div class="avatar-glow-outer"></div>
+              <div class="avatar-glow-inner"></div>
+              <div class="avatar-hex">
+                <div class="hex-inner">
+                  <i class="fa-solid fa-code avatar-icon"></i>
+                </div>
+              </div>
+              <!-- Orbit rings -->
+              <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+              <div class="orbit orbit-2"><div class="orbit-dot"></div></div>
+              <!-- Tech badges floating -->
+              <div class="tech-badge tb-1"><i class="fa-brands fa-js"></i></div>
+              <div class="tech-badge tb-2"><i class="fa-brands fa-html5"></i></div>
+              <div class="tech-badge tb-3">LUA</div>
+              <div class="tech-badge tb-4"><i class="fa-brands fa-python"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Projects Preview -->
+        <div class="featured-section reveal reveal-delay-2">
+          <div class="feat-header">
+            <span class="feat-prefix">// </span>
+            <span class="feat-title">FEATURED PROJECTS</span>
+            <div class="feat-line"></div>
+          </div>
+          <div class="featured-grid">
+            <div class="feat-card" onclick="openModal('modal-1')">
+              <div class="feat-card-glow"></div>
+              <div class="feat-thumb feat-thumb-1">
+                <div class="feat-thumb-overlay">
+                  <i class="fa-solid fa-gamepad"></i>
+                </div>
+              </div>
+              <div class="feat-info">
+                <h3>NeonRace Online</h3>
+                <p>Multiplayer racing game built in Roblox Studio</p>
+                <div class="feat-tags">
+                  <span class="tag">Roblox</span><span class="tag">Lua</span><span class="tag">Multiplayer</span>
+                </div>
+              </div>
+            </div>
+            <div class="feat-card" onclick="openModal('modal-2')">
+              <div class="feat-card-glow"></div>
+              <div class="feat-thumb feat-thumb-2">
+                <div class="feat-thumb-overlay">
+                  <i class="fa-solid fa-terminal"></i>
+                </div>
+              </div>
+              <div class="feat-info">
+                <h3>DevDash Pro</h3>
+                <p>Real-time developer dashboard with live metrics</p>
+                <div class="feat-tags">
+                  <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Web</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Skills -->
+        <div class="quick-skills reveal reveal-delay-3">
+          <span class="qs-label">// TOP SKILLS_</span>
+          <div class="qs-list">
+            <span class="qs-item"><i class="fa-brands fa-js"></i> JavaScript</span>
+            <span class="qs-item">LUA</span>
+            <span class="qs-item"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
+            <span class="qs-item"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="qs-item"><i class="fa-brands fa-node-js"></i> Node.js</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS SECTION ─── -->
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="sh-prefix">03 // </div>
+          <h2 class="sh-title">PROJECT FILES</h2>
+          <p class="sh-desc">A collection of work spanning games, tools, and web systems.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs reveal">
+          <button class="filter-btn active" data-filter="all">ALL</button>
+          <button class="filter-btn" data-filter="game">GAME</button>
+          <button class="filter-btn" data-filter="web">WEB</button>
+          <button class="filter-btn" data-filter="tool">TOOL</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projectsGrid">
+
+          <div class="proj-card reveal" data-category="game" onclick="openModal('modal-1')">
+            <div class="proj-card-glow"></div>
+            <div class="proj-thumb proj-t1">
+              <div class="proj-overlay"><i class="fa-solid fa-expand"></i></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-header-row">
+                <h3 class="proj-title">NeonRace Online</h3>
+                <span class="proj-status live">LIVE</span>
+              </div>
+              <p class="proj-desc">High-speed multiplayer racing experience with custom physics, leaderboards, and dynamic track generation built on Roblox.</p>
+              <div class="proj-tags">
+                <span class="tag">Roblox</span><span class="tag">Lua</span><span class="tag">Multiplayer</span>
+              </div>
+              <div class="proj-actions">
+                <button class="btn-sm btn-primary" onclick="event.stopPropagation()"><i class="fa-solid fa-play"></i> Demo</button>
+                <button class="btn-sm btn-ghost" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal reveal-delay-1" data-category="web" onclick="openModal('modal-2')">
+            <div class="proj-card-glow"></div>
+            <div class="proj-thumb proj-t2">
+              <div class="proj-overlay"><i class="fa-solid fa-expand"></i></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-header-row">
+                <h3 class="proj-title">DevDash Pro</h3>
+                <span class="proj-status live">LIVE</span>
+              </div>
+              <p class="proj-desc">Real-time developer analytics dashboard with live WebSocket metrics, customizable widgets, and dark-mode UI components.</p>
+              <div class="proj-tags">
+                <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">WebSocket</span>
+              </div>
+              <div class="proj-actions">
+                <button class="btn-sm btn-primary" onclick="event.stopPropagation()"><i class="fa-solid fa-play"></i> Demo</button>
+                <button class="btn-sm btn-ghost" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal reveal-delay-2" data-category="game" onclick="openModal('modal-3')">
+            <div class="proj-card-glow"></div>
+            <div class="proj-thumb proj-t3">
+              <div class="proj-overlay"><i class="fa-solid fa-expand"></i></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-header-row">
+                <h3 class="proj-title">ZombieWave RPG</h3>
+                <span class="proj-status wip">WIP</span>
+              </div>
+              <p class="proj-desc">Top-down wave survival RPG with procedural enemy spawning, skill trees, and cooperative multiplayer features.</p>
+              <div class="proj-tags">
+                <span class="tag">Roblox</span><span class="tag">Lua</span><span class="tag">RPG</span>
+              </div>
+              <div class="proj-actions">
+                <button class="btn-sm btn-primary" onclick="event.stopPropagation()"><i class="fa-solid fa-play"></i> Demo</button>
+                <button class="btn-sm btn-ghost" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal" data-category="tool" onclick="openModal('modal-4')">
+            <div class="proj-card-glow"></div>
+            <div class="proj-thumb proj-t4">
+              <div class="proj-overlay"><i class="fa-solid fa-expand"></i></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-header-row">
+                <h3 class="proj-title">LuaScript Bundler</h3>
+                <span class="proj-status live">LIVE</span>
+              </div>
+              <p class="proj-desc">CLI tool that bundles and minifies Lua scripts for Roblox deployment, with hot-reload support and sourcemap generation.</p>
+              <div class="proj-tags">
+                <span class="tag">Lua</span><span class="tag">Node.js</span><span class="tag">CLI</span><span class="tag">Tool</span>
+              </div>
+              <div class="proj-actions">
+                <button class="btn-sm btn-primary" onclick="event.stopPropagation()"><i class="fa-solid fa-play"></i> Demo</button>
+                <button class="btn-sm btn-ghost" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal reveal-delay-1" data-category="web" onclick="openModal('modal-5')">
+            <div class="proj-card-glow"></div>
+            <div class="proj-thumb proj-t5">
+              <div class="proj-overlay"><i class="fa-solid fa-expand"></i></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-header-row">
+                <h3 class="proj-title">PixelForge UI Kit</h3>
+                <span class="proj-status live">LIVE</span>
+              </div>
+              <p class="proj-desc">Open-source UI component library themed for game developers — buttons, modals, HUD elements in pure HTML/CSS.</p>
+              <div class="proj-tags">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Web</span>
+              </div>
+              <div class="proj-actions">
+                <button class="btn-sm btn-primary" onclick="event.stopPropagation()"><i class="fa-solid fa-play"></i> Demo</button>
+                <button class="btn-sm btn-ghost" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal reveal-delay-2" data-category="tool" onclick="openModal('modal-6')">
+            <div class="proj-card-glow"></div>
+            <div class="proj-thumb proj-t6">
+              <div class="proj-overlay"><i class="fa-solid fa-expand"></i></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-header-row">
+                <h3 class="proj-title">GameLog Analytics</h3>
+                <span class="proj-status wip">WIP</span>
+              </div>
+              <p class="proj-desc">Backend analytics pipeline that ingests Roblox game logs, processes player events, and visualizes data in a web dashboard.</p>
+              <div class="proj-tags">
+                <span class="tag">Python</span><span class="tag">System</span><span class="tag">Analytics</span>
+              </div>
+              <div class="proj-actions">
+                <button class="btn-sm btn-primary" onclick="event.stopPropagation()"><i class="fa-solid fa-play"></i> Demo</button>
+                <button class="btn-sm btn-ghost" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> Code</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SKILLS SECTION ─── -->
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="sh-prefix">02 // </div>
+          <h2 class="sh-title">SKILL MATRIX</h2>
+          <p class="sh-desc">Technologies and tools I work with daily.</p>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Skill Bars -->
+          <div class="skills-bars reveal">
+            <div class="skill-group-label">// LANGUAGES_</div>
+            <div class="skill-bar-wrap" data-skill="Lua / Roblox" data-pct="92">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-solid fa-moon"></i></span>
+                <span class="sb-name">Lua / Roblox</span>
+                <span class="sb-pct">92%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:92%"></div></div>
+            </div>
+            <div class="skill-bar-wrap" data-skill="JavaScript" data-pct="88">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-brands fa-js"></i></span>
+                <span class="sb-name">JavaScript</span>
+                <span class="sb-pct">88%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:88%"></div></div>
+            </div>
+            <div class="skill-bar-wrap" data-skill="HTML/CSS" data-pct="85">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-brands fa-html5"></i></span>
+                <span class="sb-name">HTML / CSS</span>
+                <span class="sb-pct">85%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:85%"></div></div>
+            </div>
+            <div class="skill-bar-wrap" data-skill="Python" data-pct="74">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-brands fa-python"></i></span>
+                <span class="sb-name">Python</span>
+                <span class="sb-pct">74%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:74%"></div></div>
+            </div>
+
+            <div class="skill-group-label mt">// FRAMEWORKS & TOOLS_</div>
+            <div class="skill-bar-wrap" data-pct="82">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-brands fa-node-js"></i></span>
+                <span class="sb-name">Node.js</span>
+                <span class="sb-pct">82%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:82%"></div></div>
+            </div>
+            <div class="skill-bar-wrap" data-pct="78">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-brands fa-git-alt"></i></span>
+                <span class="sb-name">Git / GitHub</span>
+                <span class="sb-pct">78%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:78%"></div></div>
+            </div>
+            <div class="skill-bar-wrap" data-pct="70">
+              <div class="sb-header">
+                <span class="sb-icon"><i class="fa-brands fa-react"></i></span>
+                <span class="sb-name">React.js</span>
+                <span class="sb-pct">70%</span>
+              </div>
+              <div class="sb-track"><div class="sb-fill" style="--pct:70%"></div></div>
+            </div>
+          </div>
+
+          <!-- Skill Cards Grid -->
+          <div class="skill-cards reveal reveal-delay-1">
+            <div class="skill-group-label">// SPECIALIZATIONS_</div>
+            <div class="sc-grid">
+              <div class="sc-card">
+                <i class="fa-solid fa-gamepad sc-icon"></i>
+                <span class="sc-name">Game Design</span>
+                <div class="sc-bar"><div class="sc-fill" style="--pct:90%"></div></div>
+              </div>
+              <div class="sc-card">
+                <i class="fa-solid fa-network-wired sc-icon"></i>
+                <span class="sc-name">Multiplayer Systems</span>
+                <div class="sc-bar"><div class="sc-fill" style="--pct:85%"></div></div>
+              </div>
+              <div class="sc-card">
+                <i class="fa-solid fa-palette sc-icon"></i>
+                <span class="sc-name">UI/UX Design</span>
+                <div class="sc-bar"><div class="sc-fill" style="--pct:78%"></div></div>
+              </div>
+              <div class="sc-card">
+                <i class="fa-solid fa-server sc-icon"></i>
+                <span class="sc-name">Backend / API</span>
+                <div class="sc-bar"><div class="sc-fill" style="--pct:72%"></div></div>
+              </div>
+              <div class="sc-card">
+                <i class="fa-solid fa-database sc-icon"></i>
+                <span class="sc-name">Databases</span>
+                <div class="sc-bar"><div class="sc-fill" style="--pct:65%"></div></div>
+              </div>
+              <div class="sc-card">
+                <i class="fa-solid fa-shield-halved sc-icon"></i>
+                <span class="sc-name">Anti-cheat Systems</span>
+                <div class="sc-bar"><div class="sc-fill" style="--pct:80%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools row -->
+        <div class="tools-row reveal reveal-delay-2">
+          <div class="skill-group-label">// TOOLS & ENVIRONMENT_</div>
+          <div class="tools-list">
+            <div class="tool-chip"><i class="fa-brands fa-github"></i> GitHub</div>
+            <div class="tool-chip"><i class="fa-solid fa-cube"></i> Roblox Studio</div>
+            <div class="tool-chip"><i class="fa-solid fa-terminal"></i> VS Code</div>
+            <div class="tool-chip"><i class="fa-brands fa-figma"></i> Figma</div>
+            <div class="tool-chip"><i class="fa-brands fa-discord"></i> Discord API</div>
+            <div class="tool-chip"><i class="fa-solid fa-fire"></i> Firebase</div>
+            <div class="tool-chip"><i class="fa-brands fa-docker"></i> Docker</div>
+            <div class="tool-chip"><i class="fa-solid fa-wind"></i> Tailwind</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── CONTACT SECTION ─── -->
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="sh-prefix">04 // </div>
+          <h2 class="sh-title">ESTABLISH LINK</h2>
+          <p class="sh-desc">Send a transmission — I'll respond within 24 hours.</p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Form -->
+          <div class="contact-form-wrap reveal">
+            <div class="form-title">
+              <span class="ft-bracket">[</span> SEND MESSAGE <span class="ft-bracket">]</span>
+            </div>
+            <div class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label class="form-label">NAME_</label>
+                <input type="text" class="form-input" placeholder="Your callsign..." id="contactName" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">EMAIL_</label>
+                <input type="email" class="form-input" placeholder="your@email.com" id="contactEmail" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">MESSAGE_</label>
+                <textarea class="form-input form-textarea" placeholder="Your message..." id="contactMessage" rows="5"></textarea>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="submitForm()">
+                <i class="fa-solid fa-paper-plane"></i> TRANSMIT MESSAGE
+              </button>
+            </div>
+            <div class="form-success" id="formSuccess" style="display:none">
+              <i class="fa-solid fa-circle-check success-icon"></i>
+              <p>Message transmitted successfully!</p>
+              <small>I'll get back to you within 24 hours.</small>
+            </div>
+          </div>
+
+          <!-- Socials + Info -->
+          <div class="contact-info reveal reveal-delay-1">
+            <div class="contact-block">
+              <div class="cb-label">// DIRECT LINKS_</div>
+              <a href="#" class="social-link sl-github">
+                <div class="sl-icon"><i class="fa-brands fa-github"></i></div>
+                <div class="sl-info">
+                  <span class="sl-name">GitHub</span>
+                  <span class="sl-handle">@alexdev</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square sl-arrow"></i>
+              </a>
+              <a href="#" class="social-link sl-discord">
+                <div class="sl-icon"><i class="fa-brands fa-discord"></i></div>
+                <div class="sl-info">
+                  <span class="sl-name">Discord</span>
+                  <span class="sl-handle">alexdev#0001</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square sl-arrow"></i>
+              </a>
+              <a href="#" class="social-link sl-facebook">
+                <div class="sl-icon"><i class="fa-brands fa-facebook"></i></div>
+                <div class="sl-info">
+                  <span class="sl-name">Facebook</span>
+                  <span class="sl-handle">/alexdevstudio</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square sl-arrow"></i>
+              </a>
+            </div>
+
+            <div class="contact-block mt">
+              <div class="cb-label">// SYSTEM INFO_</div>
+              <div class="info-grid">
+                <div class="info-row">
+                  <span class="info-key"><i class="fa-solid fa-location-dot"></i> Location</span>
+                  <span class="info-val">Bangkok, TH</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-key"><i class="fa-solid fa-clock"></i> Timezone</span>
+                  <span class="info-val">UTC+7 (ICT)</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-key"><i class="fa-solid fa-language"></i> Languages</span>
+                  <span class="info-val">EN / TH</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-key"><i class="fa-solid fa-briefcase"></i> Status</span>
+                  <span class="info-val green">Open to work</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ MODALS ═══════════════ -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal Data Templates (hidden) -->
+  <template id="modal-1">
+    <div class="modal-thumb modal-t1"><i class="fa-solid fa-gamepad modal-thumb-icon"></i></div>
+    <div class="modal-body">
+      <div class="modal-tags"><span class="tag">Roblox</span><span class="tag">Lua</span><span class="tag">Multiplayer</span></div>
+      <h2 class="modal-title">NeonRace Online</h2>
+      <p class="modal-desc">A high-performance multiplayer racing game built entirely in Roblox Studio. Features custom vehicle physics, dynamic neon track generation, real-time leaderboards, and a matchmaking system supporting up to 12 concurrent players.</p>
+      <ul class="modal-features">
+        <li><i class="fa-solid fa-check"></i> Custom vehicle physics engine</li>
+        <li><i class="fa-solid fa-check"></i> Dynamic procedural track generation</li>
+        <li><i class="fa-solid fa-check"></i> Real-time ELO-based matchmaking</li>
+        <li><i class="fa-solid fa-check"></i> Persistent leaderboard via DataStore</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Demo</button>
+        <button class="btn btn-ghost"><i class="fa-brands fa-github"></i> View Code</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="modal-2">
+    <div class="modal-thumb modal-t2"><i class="fa-solid fa-chart-line modal-thumb-icon"></i></div>
+    <div class="modal-body">
+      <div class="modal-tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">WebSocket</span></div>
+      <h2 class="modal-title">DevDash Pro</h2>
+      <p class="modal-desc">A real-time developer analytics dashboard featuring live WebSocket metrics, customizable widget grid, dark-mode UI components, and persistent user preferences. Built for developers who need at-a-glance project health monitoring.</p>
+      <ul class="modal-features">
+        <li><i class="fa-solid fa-check"></i> Live WebSocket data streams</li>
+        <li><i class="fa-solid fa-check"></i> Drag-and-drop widget customization</li>
+        <li><i class="fa-solid fa-check"></i> Multi-project support</li>
+        <li><i class="fa-solid fa-check"></i> Export data as CSV/JSON</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Live Demo</button>
+        <button class="btn btn-ghost"><i class="fa-brands fa-github"></i> View Code</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="modal-3">
+    <div class="modal-thumb modal-t3"><i class="fa-solid fa-skull modal-thumb-icon"></i></div>
+    <div class="modal-body">
+      <div class="modal-tags"><span class="tag">Roblox</span><span class="tag">Lua</span><span class="tag">RPG</span></div>
+      <h2 class="modal-title">ZombieWave RPG</h2>
+      <p class="modal-desc">Top-down wave survival RPG featuring procedural enemy spawning, a full skill tree system, cooperative multiplayer, and persistent character progression. Currently in active development.</p>
+      <ul class="modal-features">
+        <li><i class="fa-solid fa-check"></i> Procedural wave & enemy AI</li>
+        <li><i class="fa-solid fa-check"></i> 30+ skills in upgrade tree</li>
+        <li><i class="fa-solid fa-check"></i> 4-player co-op support</li>
+        <li><i class="fa-solid fa-check"></i> Character save system</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Beta</button>
+        <button class="btn btn-ghost"><i class="fa-brands fa-github"></i> View Code</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="modal-4">
+    <div class="modal-thumb modal-t4"><i class="fa-solid fa-box modal-thumb-icon"></i></div>
+    <div class="modal-body">
+      <div class="modal-tags"><span class="tag">Lua</span><span class="tag">Node.js</span><span class="tag">CLI</span></div>
+      <h2 class="modal-title">LuaScript Bundler</h2>
+      <p class="modal-desc">A powerful CLI tool that bundles, minifies, and deploys Lua scripts for Roblox. Features hot-reload, sourcemap generation, and a watch mode for seamless development workflows.</p>
+      <ul class="modal-features">
+        <li><i class="fa-solid fa-check"></i> Multi-file Lua bundling</li>
+        <li><i class="fa-solid fa-check"></i> Hot-reload with file watching</li>
+        <li><i class="fa-solid fa-check"></i> Sourcemap generation</li>
+        <li><i class="fa-solid fa-check"></i> npm-style package management</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> View Docs</button>
+        <button class="btn btn-ghost"><i class="fa-brands fa-github"></i> View Code</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="modal-5">
+    <div class="modal-thumb modal-t5"><i class="fa-solid fa-swatchbook modal-thumb-icon"></i></div>
+    <div class="modal-body">
+      <div class="modal-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Open Source</span></div>
+      <h2 class="modal-title">PixelForge UI Kit</h2>
+      <p class="modal-desc">An open-source collection of game-themed UI components — HUD elements, progress bars, inventory grids, modals, and buttons — all in pure HTML/CSS with zero dependencies.</p>
+      <ul class="modal-features">
+        <li><i class="fa-solid fa-check"></i> 50+ ready-to-use components</li>
+        <li><i class="fa-solid fa-check"></i> Zero JavaScript dependencies</li>
+        <li><i class="fa-solid fa-check"></i> CSS custom properties theming</li>
+        <li><i class="fa-solid fa-check"></i> Dark + light mode variants</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Live Preview</button>
+        <button class="btn btn-ghost"><i class="fa-brands fa-github"></i> View Code</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="modal-6">
+    <div class="modal-thumb modal-t6"><i class="fa-solid fa-chart-pie modal-thumb-icon"></i></div>
+    <div class="modal-body">
+      <div class="modal-tags"><span class="tag">Python</span><span class="tag">Analytics</span><span class="tag">System</span></div>
+      <h2 class="modal-title">GameLog Analytics</h2>
+      <p class="modal-desc">A backend analytics pipeline that ingests Roblox game logs via HTTP, processes player session events, aggregates metrics, and visualizes everything in a React web dashboard.</p>
+      <ul class="modal-features">
+        <li><i class="fa-solid fa-check"></i> High-throughput event ingestion</li>
+        <li><i class="fa-solid fa-check"></i> Player heatmaps & session replays</li>
+        <li><i class="fa-solid fa-check"></i> Retention & funnel analysis</li>
+        <li><i class="fa-solid fa-check"></i> Real-time alerting system</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> View Demo</button>
+        <button class="btn btn-ghost"><i class="fa-brands fa-github"></i> View Code</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "project-1",
+    "title": "ระบบจัดการ Inventory",
+    "status": "completed",
+    "category": "ROBLOX / LUA",
+    "icon": "fa-box",
+    "excerpt": "ระบบช่องเก็บของแบบแยกหมวดหมู่และบันทึกข้อมูลแบบ Real-time"
+  },
+  {
+    "id": "project-2",
+    "title": "GameLog Analytics",
+    "status": "completed",
+    "category": "PYTHON / SYSTEM",
+    "icon": "fa-chart-pie",
+    "excerpt": "วิเคราะห์ข้อมูลผู้เล่นผ่าน Dashboard"
+  }
+]
